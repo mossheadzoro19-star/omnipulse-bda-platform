@@ -12,7 +12,7 @@ All figures come from delivered Olist orders (Sep 2016 - Aug 2018, 96,478 orders
 ## 2. Growth is acquisition-driven, retention is almost absent
 - **97.0%** of customers order once; they bring 94.5% of revenue. Month-over-month retention for later months averages about 0.3%.
 - Revenue grew from R$112K (Jan 2017) to a R$988K peak in Nov 2017 (+52% MoM, Black Friday), then plateaued at roughly R$0.83-0.98M per month through 2018.
-- **Recommendation:** a post-purchase win-back flow aimed at the "At-risk high-value" segment (14.7% of customers, 28.8% of revenue, about 395 days since last order) is the largest addressable group. Test it as an A/B experiment.
+- **Recommendation:** a post-purchase win-back flow aimed at the "At-risk high-value" segment (14.7% of customers, 28.8% of revenue, about 395 days since last order) is the largest addressable group. Test it as an A/B experiment: see `docs/AB_TEST_DESIGN.md` (baseline 90-day reorder rate 2.28%; a lift of about +0.5 pp or more is detectable with this customer base).
 
 ## 3. Revenue is concentrated
 - The top spend decile of customers is **41.1%** of revenue.

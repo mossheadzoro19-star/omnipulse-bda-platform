@@ -13,6 +13,7 @@
 | 9 | Segmentation | RFM segments, cross-checked with K-Means silhouette scores | `pipeline/analysis.py` |
 | 10 | Predictive analytics | Late-delivery model using only purchase-time features, time-based train/test split, lift analysis; logistic regression vs gradient boosting | `pipeline/model.py` |
 | 11 | Visualisation and BI | 8 static charts, Streamlit dashboard, Power BI star schema + DAX measures + report | `dashboard/`, `powerbi/` |
+| 11b | Experiment design | A/B test for a win-back message; power analysis using the measured 2.28% baseline | `docs/AB_TEST_DESIGN.md` |
 | 12 | Insights and recommendations | Findings with effect sizes and concrete actions (promise accuracy, win-back test) | `INSIGHTS.md` |
 | 13 | Automation and reproducibility | One command reruns everything; resumable stages; fresh-clone test | `run_all.py` |
 | 14 | Limits stated honestly | Simulated MapReduce, no cluster; modest model; observational data | README |

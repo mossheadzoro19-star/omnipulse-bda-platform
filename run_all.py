@@ -1,9 +1,9 @@
 """Olist e-commerce analytics - master pipeline.
 
-  python run_all.py          run all 6 stages (about 1 minute)
+  python run_all.py          run all 7 stages (about 1 minute)
   python run_all.py 3        resume from stage 3
 
-Stages: 1 database + data quality | 2 SQL analytics | 3 statistics, RFM, charts | 4 prediction model | 5 MapReduce + Parquet | 6 Power BI star schema
+Stages: 1 database + data quality | 2 SQL analytics | 3 statistics, RFM, charts | 4 prediction model | 5 MapReduce + Parquet | 6 Power BI star schema | 7 A/B test design
 """
 import os
 import sys
@@ -24,7 +24,7 @@ def main():
     import config
     need = [f for f in config.RAW_FILES.values() if not os.path.exists(os.path.join(config.RAW_DIR, f))]
     if need:
-        print("Missing Olist files in dataset/olist/ (or data/archive/):", ", ".join(need))
+        print("Missing Olist files in dataset/olist/:", ", ".join(need))
         print("Download from https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce and unzip the CSVs there.")
         sys.exit(1)
 
@@ -48,6 +48,9 @@ def main():
     if start <= 6:
         from pipeline.powerbi_model import run_powerbi_model
         run_powerbi_model()
+    if start <= 7:
+        from pipeline.ab_test_design import run_ab_test_design
+        run_ab_test_design()
     print("=" * 72 + f"\n  DONE in {time.time() - t0:.0f}s  ->  streamlit run dashboard/app.py\n" + "=" * 72)
 
 

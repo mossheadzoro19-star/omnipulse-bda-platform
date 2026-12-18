@@ -14,9 +14,18 @@ End-to-end analytics project on **real data**: 99K orders from the Brazilian mar
 | 4. Late-delivery model | Logistic regression and gradient boosting, purchase-time features only, time-based split, lift analysis | ML, leakage avoidance |
 | 5. MapReduce + Parquet | Mapper / shuffle-sort / reducer run as stdin/stdout processes, reconciled against SQL; CSV vs Parquet storage | Big-data concepts |
 | 6. Power BI model | Star schema CSVs, DAX measures and a build guide in `powerbi/` | BI modelling, DAX |
+| 7. A/B test design | Win-back experiment plan with sample sizes from the real 2.28% baseline, in `docs/AB_TEST_DESIGN.md` | Experiment design, power analysis |
 | Dashboard | Streamlit with filters, 6 tabs, read-only SQL workbench, CSV downloads for Power BI | BI / dashboarding |
 
 Verification built in: SQL revenue is reconciled against pandas, and the MapReduce result is reconciled against the SQL result (both match to R$0.00).
+
+## Quick start (GitHub Codespaces / Linux / macOS)
+
+```
+pip install -r requirements.txt
+python run_all.py
+streamlit run dashboard/app.py     # Codespaces shows a pop-up to open the forwarded port
+```
 
 ## Quick start (Windows)
 
