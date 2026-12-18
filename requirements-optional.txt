@@ -1,4 +1,0 @@
-# Optional: only if you want the "real engine" code paths instead of the built-in fallbacks.
-# pyspark needs Java 17+ installed; pymongo needs a running MongoDB server.
-pyspark>=3.4
-pymongo>=4.5
