@@ -1,9 +1,9 @@
 """Olist e-commerce analytics - master pipeline.
 
-  python run_all.py          run all 5 stages (about 1 minute)
+  python run_all.py          run all 6 stages (about 1 minute)
   python run_all.py 3        resume from stage 3
 
-Stages: 1 database + data quality | 2 SQL analytics | 3 statistics, RFM, charts | 4 prediction model | 5 MapReduce + Parquet
+Stages: 1 database + data quality | 2 SQL analytics | 3 statistics, RFM, charts | 4 prediction model | 5 MapReduce + Parquet | 6 Power BI star schema
 """
 import os
 import sys
@@ -45,6 +45,9 @@ def main():
     if start <= 5:
         from mapreduce.run_mapreduce import run_mapreduce
         run_mapreduce()
+    if start <= 6:
+        from pipeline.powerbi_model import run_powerbi_model
+        run_powerbi_model()
     print("=" * 72 + f"\n  DONE in {time.time() - t0:.0f}s  ->  streamlit run dashboard/app.py\n" + "=" * 72)
 
 

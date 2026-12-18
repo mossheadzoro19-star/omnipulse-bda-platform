@@ -13,6 +13,7 @@ End-to-end analytics project on **real data**: 99K orders from the Brazilian mar
 | 3. Statistics, RFM, charts | Mann-Whitney, bootstrap CIs, Cliff's delta, chi-square with Cramér's V, Spearman; RFM segments cross-checked with K-Means silhouette; 7 charts | Statistics, segmentation, visualisation |
 | 4. Late-delivery model | Logistic regression and gradient boosting, purchase-time features only, time-based split, lift analysis | ML, leakage avoidance |
 | 5. MapReduce + Parquet | Mapper / shuffle-sort / reducer run as stdin/stdout processes, reconciled against SQL; CSV vs Parquet storage | Big-data concepts |
+| 6. Power BI model | Star schema CSVs, DAX measures and a build guide in `powerbi/` | BI modelling, DAX |
 | Dashboard | Streamlit with filters, 6 tabs, read-only SQL workbench, CSV downloads for Power BI | BI / dashboarding |
 
 Verification built in: SQL revenue is reconciled against pandas, and the MapReduce result is reconciled against the SQL result (both match to R$0.00).
@@ -32,6 +33,8 @@ streamlit run dashboard/app.py
 ```
 
 Outputs: `data/processed/` (database, Parquet, CSV exports in `powerbi_exports/` for Power BI or Tableau), `reports/figures/` (charts), `reports/*.json` (statistics and model metrics).
+
+Step-by-step life cycle: [docs/WORKFLOW.md](docs/WORKFLOW.md). Power BI: [powerbi/BUILD_GUIDE.md](powerbi/BUILD_GUIDE.md).
 
 ## Honest scope
 
